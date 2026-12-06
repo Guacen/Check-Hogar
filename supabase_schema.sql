@@ -53,7 +53,7 @@ create table if not exists public.household_secrets (
   id        int primary key default 1 check (id = 1),
   pin_hash  text not null
 );
--- Código inicial = 1234  →  CÁMBIALO (ver abajo, sección 5)
+-- Código inicial = 1234  →  CÁMBIALO (ver sección 6, al final)
 insert into public.household_secrets (id, pin_hash)
 values (1, encode(sha256(convert_to('check-hogar:1234', 'utf8')), 'hex'))
 on conflict (id) do nothing;
