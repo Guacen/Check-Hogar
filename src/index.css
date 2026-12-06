@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 245 245 247;
+  --card: 255 255 255;
+  --ink: 28 28 30;
+  --mute: 134 134 140;
+  --fill: 118 118 128;
+  --accent: 52 120 246;
+  --ok: 48 181 102;
+  --danger: 255 69 58;
+  --warn: 255 159 10;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 0 0 0;
+    --card: 28 28 30;
+    --ink: 242 242 247;
+    --mute: 142 142 147;
+    --accent: 77 142 255;
+    --ok: 52 199 112;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Text', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+  letter-spacing: -0.011em;
+}
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+@layer components {
+  .glass {
+    background: rgb(var(--card) / 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    border: 1px solid rgb(var(--ink) / 0.07);
+  }
+  .pressable {
+    transition: transform 0.18s cubic-bezier(0.3, 0.7, 0.4, 1), opacity 0.18s;
+  }
+  .pressable:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  .hide-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+}
+
+.safe-top {
+  padding-top: calc(env(safe-area-inset-top) + 14px);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--ok) / 0.55); }
+  50% { box-shadow: 0 0 0 4px rgb(var(--ok) / 0); }
+}
+.dot-live {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-live { animation: none; }
+}
